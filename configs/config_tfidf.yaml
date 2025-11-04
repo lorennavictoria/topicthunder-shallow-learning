@@ -1,0 +1,24 @@
+data:
+  train_files:
+    - 2017_English_final/GOLD/Subtasks_BD/twitter-2016train-BD.txt
+    - 2017_English_final/GOLD/Subtasks_BD/twitter-2016dev-BD.txt
+    - 2017_English_final/GOLD/Subtasks_BD/twitter-2016devtest-BD.txt
+  val_file: data/test2016_val.tsv
+  test_file: data/test2016_test.tsv
+  sep: "\t"
+  encoding: "utf-8"
+
+experiment:
+  feature_mode: "tfidf"
+  include_topic: "concat"
+  models: ["svm","logreg","sgd","rf"]
+  class_weight: "balanced"
+  ngram_min: 1
+  ngram_max: 2
+  max_features: 200000
+  min_df: 2
+  seed: 42
+  n_jobs: -1
+  save_dir: "outputs"
+  vectorizer_dir: "outputs/vectorizers"
+  models_dir: "outputs/models"
